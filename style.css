@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --paper: #e9e5dc;
+    --ink: #171717;
+    --muted: #77736c;
+    --line: #b9b4aa;
+    --accent: #9b1830;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Inter, Arial, sans-serif;
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .08;
+    z-index: 20;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.date {
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(72px, 15vw, 170px);
+    line-height: .86;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -.075em;
+    position: relative;
+    z-index: 2;
+}
+
+h1 span {
+    color: var(--accent);
+    font-size: .55em;
+}
+
+.scroll-hint {
+    font-family: "DM Mono", monospace;
+    font-size: 14px;
+    letter-spacing: .05em;
+    color: var(--muted);
+    margin-top: 48px;
+    animation: float 1.8s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.scroll-hint.small {
+    font-size: 13px;
+    margin-top: 52px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+.memory,
+.video-section {
+    margin: 0 18px;
+    padding: 145px 8vw;
+    border-top: 1px solid var(--line);
+}
+
+.eyebrow {
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0 0 30px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.eyebrow-large {
+    font-size: 15px;
+    letter-spacing: .06em;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+h2 {
+    font-size: clamp(34px, 6vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -.05em;
+    max-width: 850px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.message-short {
+    max-width: 850px;
+}
+
+.message {
+    max-width: 680px;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #4e4b46;
+}
+
+.message p { margin: 0 0 26px; }
+
+.message .emphasis {
+    color: var(--ink);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+.message .smile {
+    color: var(--accent);
+    font-family: "DM Mono", monospace;
+    font-size: 20px;
+    margin-top: 45px;
+}
+
+.last-scroll {
+    margin-top: 58px !important;
+    margin-bottom: 0 !important;
+}
+
+.video-section {
+    padding-top: 120px;
+    padding-bottom: 150px;
+}
+
+.video-placeholder {
+    width: 100%;
+    max-width: 850px;
+    margin: 55px auto 0;
+    aspect-ratio: 16 / 9;
+    background: #c9c4b9;
+    border: 1px solid #aaa49a;
+}
+
+footer {
+    padding: 70px 8vw;
+    border-top: 1px solid var(--line);
+    font: 13px "DM Mono", monospace;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Emojis: somente na primeira tela */
+.hero-emojis {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero > *:not(.hero-emojis) {
+    position: relative;
+    z-index: 2;
+}
+
+.floating-emoji {
+    position: absolute;
+    display: block;
+    font-size: clamp(57px, 9vw, 83px);
+    line-height: 1;
+    will-change: transform;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,.08));
+    user-select: none;
+}
+
+.emoji-1 {
+    left: 8%;
+    top: 18%;
+    animation: emojiFinal1 2.2s ease-in-out infinite;
+}
+
+.emoji-2 {
+    right: 11%;
+    top: 24%;
+    animation: emojiFinal2 4.8s ease-in-out infinite;
+}
+
+.emoji-3 {
+    left: 17%;
+    bottom: 19%;
+    animation: emojiFinal3 2.5s ease-in-out infinite;
+}
+
+.emoji-4 {
+    right: 21%;
+    bottom: 13%;
+    animation: emojiFinal4 3.4s ease-in-out infinite;
+}
+
+.emoji-5 {
+    left: 38%;
+    top: 10%;
+    animation: emojiFinal5 3.7s ease-in-out infinite;
+}
+
+.emoji-6 {
+    right: 35%;
+    bottom: 28%;
+    animation: emojiFinal6 3s ease-in-out infinite;
+}
+
+@keyframes emojiFinal1 {
+    0%, 100% { transform: translate3d(0,0,0) rotate(-6deg); }
+    50% { transform: translate3d(10px,-11px,0) rotate(4deg); }
+}
+
+@keyframes emojiFinal2 {
+    0%, 100% { transform: translate3d(0,0,0) rotate(4deg); }
+    50% { transform: translate3d(-10px,9px,0) rotate(-5deg); }
+}
+
+@keyframes emojiFinal3 {
+    0%, 100% { transform: translate3d(0,0,0) rotate(-4deg); }
+    50% { transform: translate3d(9px,-12px,0) rotate(5deg); }
+}
+
+@keyframes emojiFinal4 {
+    0%, 100% { transform: translate3d(0,0,0) rotate(5deg); }
+    50% { transform: translate3d(-11px,-8px,0) rotate(-3deg); }
+}
+
+@keyframes emojiFinal5 {
+    0%, 100% { transform: translate3d(0,0,0) rotate(-3deg); }
+    50% { transform: translate3d(8px,10px,0) rotate(4deg); }
+}
+
+@keyframes emojiFinal6 {
+    0%, 100% { transform: translate3d(0,0,0) rotate(3deg); }
+    50% { transform: translate3d(-8px,-10px,0) rotate(-4deg); }
+}
+
+@media (max-width: 650px) {
+    .memory,
+    .video-section {
+        margin: 0 12px;
+        padding: 100px 7vw;
+    }
+
+    h1 {
+        font-size: clamp(68px, 20vw, 110px);
+        line-height: .9;
+    }
+
+    h2 {
+        font-size: clamp(34px, 10vw, 56px);
+    }
+
+    .message {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .hero-emojis .floating-emoji {
+        font-size: 57px;
+    }
+
+    .emoji-1 { left: 5%; top: 19%; }
+    .emoji-2 { right: 5%; top: 25%; }
+    .emoji-3 { left: 8%; bottom: 15%; }
+    .emoji-4 { right: 8%; bottom: 12%; }
+    .emoji-5 { left: 40%; top: 9%; }
+    .emoji-6 { right: 31%; bottom: 27%; }
+}
